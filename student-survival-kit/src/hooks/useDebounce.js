@@ -1,0 +1,18 @@
+import { useState, useEffect } from 'react';
+
+/**
+ * Custom hook to debounce rapidly changing values (such as search inputs).
+ */
+export function useDebounce(value, delay = 350) {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+
+  useEffect(() => {
+    const timerId = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => clearTimeout(timerId);
+  }, [value, delay]);
+
+  return debouncedValue;
+}
