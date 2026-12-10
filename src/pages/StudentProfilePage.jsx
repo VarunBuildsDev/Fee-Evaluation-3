@@ -43,7 +43,11 @@ export default function StudentProfilePage() {
     setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
+<<<<<<< HEAD
   const handleSubmit = async (e) => {
+=======
+  const handleSubmit = (e) => {
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     e.preventDefault();
     const nextErrors = {};
     if (!form.name.trim() || form.name.trim().length < 2) {
@@ -58,6 +62,7 @@ export default function StudentProfilePage() {
       return;
     }
 
+<<<<<<< HEAD
     const result = await updateProfile(form);
     if (result && !result.ok) {
       showToast(result.error || 'Could not update profile.', 'error');
@@ -69,6 +74,10 @@ export default function StudentProfilePage() {
         : 'Student profile updated and saved to localStorage!',
       'success'
     );
+=======
+    updateProfile(form);
+    showToast('Student profile updated and saved to localStorage!', 'success');
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   };
 
   return (

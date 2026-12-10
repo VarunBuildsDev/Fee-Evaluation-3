@@ -3,7 +3,11 @@
 
 A complete, responsive, syllabus-aligned React web application built for **B.Tech 3rd Semester Final Project-Based Evaluation-III (Front End Engineering-II)**. Student Survival Kit brings academic calculators, study materials, assignment & exam tracking, personal notes, campus navigation, weather updates, a GitHub profile viewer, and productivity tools into one clean dashboard.
 
+<<<<<<< HEAD
 > **MySQL & Demo Authentication Notice:** When running with the Node.js + Express + MySQL 8.0 backend (`backend/`), login, registration, profile, Tasks, Notes, and Study Planner sessions persist in MySQL (`student_survival_kit`). If the backend is offline, the frontend automatically falls back to browser `localStorage` for demonstration. See [SETUP_AND_RUN_GUIDE.md](SETUP_AND_RUN_GUIDE.md), [DBMS_PROJECT_DOCUMENTATION.md](DBMS_PROJECT_DOCUMENTATION.md), and [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
+=======
+> **Demo Authentication Notice:** Login, registration, and student profile use browser `localStorage` (`JSON.stringify` / `JSON.parse`) for academic frontend demonstration only. Do not store real passwords.
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 
 ---
 
@@ -46,8 +50,11 @@ A complete, responsive, syllabus-aligned React web application built for **B.Tec
 
 ```text
 student-survival-kit/
+<<<<<<< HEAD
 ├── backend/              # Node.js + Express + MySQL2 REST API (routes, config, middleware)
 ├── database/             # MySQL 8.0 schema, seed data, views/procedures/triggers & syllabus SQL demos
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 ├── public/
 │   └── _redirects
 ├── src/
@@ -57,13 +64,18 @@ student-survival-kit/
 │   ├── data/             # Sample campus, study, events, food & transport data
 │   ├── hooks/            # useLocalStorage, useDebounce, useFetch
 │   ├── pages/            # Home, Login, Register, Profile, Dashboard & all 20+ modules
+<<<<<<< HEAD
 │   ├── services/         # apiService.js, weatherService.js, githubService.js, studyApiService.js
+=======
+│   ├── services/         # weatherService.js, githubService.js, studyApiService.js
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 │   ├── styles/           # variables.css, global.css, layout.css, pages.css
 │   ├── tests/            # Jest + React Testing Library unit, integration & UI test suites
 │   ├── utils/            # calculations.js, validation.js, env.js
 │   ├── App.jsx
 │   └── main.jsx
 ├── .env.example
+<<<<<<< HEAD
 ├── API_DOCUMENTATION.md
 ├── babel.config.cjs
 ├── DBMS_PROJECT_DOCUMENTATION.md
@@ -71,6 +83,12 @@ student-survival-kit/
 ├── package.json
 ├── PROJECT_GUIDE_AND_VIVA.md
 ├── SETUP_AND_RUN_GUIDE.md
+=======
+├── babel.config.cjs
+├── jest.config.cjs
+├── package.json
+├── PROJECT_GUIDE_AND_VIVA.md
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 ├── vercel.json
 └── vite.config.js
 ```

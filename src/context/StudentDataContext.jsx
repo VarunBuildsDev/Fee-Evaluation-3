@@ -1,8 +1,13 @@
+<<<<<<< HEAD
 import { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useOptionalAuth } from './AuthContext';
 import { tasksApi, notesApi, studySessionsApi } from '../services/apiService';
 import { getApiBaseUrl } from '../utils/env';
+=======
+import { createContext, useContext, useMemo, useCallback } from 'react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 import { calculateAttendance, calculateBudget, calculateCgpa } from '../utils/calculations';
 
 const StudentDataContext = createContext(null);
@@ -119,9 +124,12 @@ const INITIAL_BUDGET = {
 };
 
 export function StudentDataProvider({ children }) {
+<<<<<<< HEAD
   const auth = useOptionalAuth();
   const token = auth?.token || null;
 
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   const [todos, setTodos] = useLocalStorage('ssk_todos', INITIAL_TODOS);
   const [assignments, setAssignments] = useLocalStorage('ssk_assignments', INITIAL_ASSIGNMENTS);
   const [notes, setNotes] = useLocalStorage('ssk_personal_notes', INITIAL_NOTES);
@@ -138,6 +146,7 @@ export function StudentDataProvider({ children }) {
   const [budget, setBudget] = useLocalStorage('ssk_budget', INITIAL_BUDGET);
   const [registeredEvents, setRegisteredEvents] = useLocalStorage('ssk_event_registrations', []);
 
+<<<<<<< HEAD
   const [dbStatus, setDbStatus] = useState('local'); // 'mysql' | 'local'
   const [dataLoading, setDataLoading] = useState(false);
   const [dataError, setDataError] = useState('');
@@ -182,6 +191,8 @@ export function StudentDataProvider({ children }) {
     syncFromMySql();
   }, [syncFromMySql]);
 
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   const computedStats = useMemo(() => {
     const attResult = calculateAttendance(attendanceSummary.total, attendanceSummary.attended);
     const cgpaResult = calculateCgpa(semesters);
@@ -213,6 +224,7 @@ export function StudentDataProvider({ children }) {
     };
   }, [attendanceSummary, semesters, budget, todos, assignments, studySessions, notes]);
 
+<<<<<<< HEAD
   // Todo CRUD (MySQL via Express API + local fallback)
   const toggleTodo = useCallback(
     async (id) => {
@@ -289,6 +301,39 @@ export function StudentDataProvider({ children }) {
       return { ok: true, mode: 'local' };
     },
     [token, setTodos]
+=======
+  // Todo CRUD
+  const toggleTodo = useCallback(
+    (id) => {
+      setTodos((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, completed: !item.completed } : item))
+      );
+    },
+    [setTodos]
+  );
+
+  const addTodo = useCallback(
+    (todo) => {
+      setTodos((prev) => [{ ...todo, id: `td-${Date.now()}` }, ...prev]);
+    },
+    [setTodos]
+  );
+
+  const updateTodo = useCallback(
+    (id, updatedFields) => {
+      setTodos((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, ...updatedFields } : item))
+      );
+    },
+    [setTodos]
+  );
+
+  const deleteTodo = useCallback(
+    (id) => {
+      setTodos((prev) => prev.filter((item) => item.id !== id));
+    },
+    [setTodos]
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   );
 
   // Assignment & Exam Tracker CRUD
@@ -324,6 +369,7 @@ export function StudentDataProvider({ children }) {
     [setAssignments]
   );
 
+<<<<<<< HEAD
   // Personal Notes CRUD (MySQL via Express API + local fallback)
   const addNote = useCallback(
     async (note) => {
@@ -357,12 +403,29 @@ export function StudentDataProvider({ children }) {
           return { ok: false, error: res.error || 'Failed to update note in MySQL.' };
         }
       }
+=======
+  // Personal Notes CRUD
+  const addNote = useCallback(
+    (note) => {
+      const today = new Date().toISOString().slice(0, 10);
+      setNotes((prev) => [
+        { ...note, id: `note-${Date.now()}`, updatedAt: today },
+        ...prev,
+      ]);
+    },
+    [setNotes]
+  );
+
+  const updateNote = useCallback(
+    (id, updatedFields) => {
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
       const today = new Date().toISOString().slice(0, 10);
       setNotes((prev) =>
         prev.map((item) =>
           item.id === id ? { ...item, ...updatedFields, updatedAt: today } : item
         )
       );
+<<<<<<< HEAD
       return { ok: true, mode: 'local' };
     },
     [token, setNotes]
@@ -486,6 +549,26 @@ export function StudentDataProvider({ children }) {
       return { ok: true, mode: 'local' };
     },
     [token, setStudySessions]
+=======
+    },
+    [setNotes]
+  );
+
+  const deleteNote = useCallback(
+    (id) => {
+      setNotes((prev) => prev.filter((item) => item.id !== id));
+    },
+    [setNotes]
+  );
+
+  const togglePinNote = useCallback(
+    (id) => {
+      setNotes((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, pinned: !item.pinned } : item))
+      );
+    },
+    [setNotes]
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   );
 
   // Event & Recent Modules helpers
@@ -514,10 +597,13 @@ export function StudentDataProvider({ children }) {
   return (
     <StudentDataContext.Provider
       value={{
+<<<<<<< HEAD
         dbStatus,
         dataLoading,
         dataError,
         retrySync: syncFromMySql,
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
         todos,
         addTodo,
         updateTodo,
@@ -535,10 +621,13 @@ export function StudentDataProvider({ children }) {
         togglePinNote,
         studySessions,
         setStudySessions,
+<<<<<<< HEAD
         addStudySession,
         updateStudySession,
         toggleStudySession,
         deleteStudySession,
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
         recentModules,
         recordModuleVisit,
         attendanceSummary,

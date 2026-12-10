@@ -11,7 +11,10 @@ export default function LoginPage() {
   const [form, setForm] = useState({ email: '', password: '', rememberMe: true });
   const [errors, setErrors] = useState({});
   const [authError, setAuthError] = useState('');
+<<<<<<< HEAD
   const [submitting, setSubmitting] = useState(false);
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 
   const { login } = useAuth();
   const { showToast } = useToast();
@@ -35,7 +38,11 @@ export default function LoginPage() {
     setAuthError('');
   };
 
+<<<<<<< HEAD
   const handleSubmit = async (e) => {
+=======
+  const handleSubmit = (e) => {
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     e.preventDefault();
     const validationErrors = validateLoginForm(form);
     if (Object.keys(validationErrors).length > 0) {
@@ -43,10 +50,14 @@ export default function LoginPage() {
       return;
     }
 
+<<<<<<< HEAD
     setSubmitting(true);
     const result = await login(form);
     setSubmitting(false);
 
+=======
+    const result = login(form);
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     if (!result.ok) {
       setAuthError(result.error);
       return;
@@ -68,7 +79,11 @@ export default function LoginPage() {
 
           <div className="alert alert-info" style={{ marginBottom: '1.25rem' }}>
             <div>
+<<<<<<< HEAD
               <strong>MySQL & Demo Authentication:</strong> Connects to Express + MySQL when running locally, with automatic browser <code>localStorage</code> fallback.
+=======
+              <strong>Frontend Demo Authentication:</strong> Uses browser <code>localStorage</code> for academic demonstration only—do not enter real passwords.
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
               <div style={{ marginTop: '0.45rem' }}>
                 <Button type="button" size="sm" variant="outline" onClick={handleFillDemo}>
                   Use Demo Account (demo@college.edu)
@@ -118,8 +133,13 @@ export default function LoginPage() {
               </label>
             </div>
 
+<<<<<<< HEAD
             <Button type="submit" fullWidth size="lg" disabled={submitting}>
               {submitting ? 'Signing In...' : 'Login to Dashboard'}
+=======
+            <Button type="submit" fullWidth size="lg">
+              Login to Dashboard
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
             </Button>
           </form>
 

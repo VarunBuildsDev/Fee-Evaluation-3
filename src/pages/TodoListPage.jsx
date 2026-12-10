@@ -5,6 +5,7 @@ import SearchBar from '../components/SearchBar';
 import Button from '../components/Button';
 import InputField from '../components/InputField';
 import Modal from '../components/Modal';
+<<<<<<< HEAD
 import LoadingSpinner from '../components/LoadingSpinner';
 
 export default function TodoListPage() {
@@ -19,6 +20,11 @@ export default function TodoListPage() {
     dataError,
     retrySync,
   } = useStudentData();
+=======
+
+export default function TodoListPage() {
+  const { todos, addTodo, updateTodo, deleteTodo, toggleTodo } = useStudentData();
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   const { showToast } = useToast();
 
   const [statusFilter, setStatusFilter] = useState('all');
@@ -68,7 +74,11 @@ export default function TodoListPage() {
     setModalOpen(true);
   };
 
+<<<<<<< HEAD
   const handleSave = async (e) => {
+=======
+  const handleSave = (e) => {
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     e.preventDefault();
     if (!form.title.trim()) {
       showToast('Please enter a task title.', 'error');
@@ -76,6 +86,7 @@ export default function TodoListPage() {
     }
 
     if (editingId) {
+<<<<<<< HEAD
       const res = await updateTodo(editingId, form);
       if (res && !res.ok) {
         showToast(res.error || 'Could not update task.', 'error');
@@ -88,6 +99,12 @@ export default function TodoListPage() {
         showToast(res.error || 'Could not add task.', 'error');
         return;
       }
+=======
+      updateTodo(editingId, form);
+      showToast('Task updated!', 'success');
+    } else {
+      addTodo({ ...form, completed: false });
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
       showToast('Task added to your list!', 'success');
     }
     setModalOpen(false);
@@ -97,6 +114,7 @@ export default function TodoListPage() {
     <div className="stack-md">
       <div className="page-header">
         <div>
+<<<<<<< HEAD
           <div className="row-wrap">
             <h1 className="page-title">To-Do List & Deadlines</h1>
             <span className={`badge ${dbStatus === 'mysql' ? 'badge-success' : 'badge-neutral'}`}>
@@ -105,11 +123,17 @@ export default function TodoListPage() {
           </div>
           <p className="page-subtitle">
             Manage assignments, tests, and deadlines. Saved in MySQL when backend is running (or browser <code>localStorage</code> fallback).
+=======
+          <h1 className="page-title">To-Do List & Deadlines</h1>
+          <p className="page-subtitle">
+            Manage assignments, tests, and deadlines. Saved automatically in <code>localStorage</code>.
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
           </p>
         </div>
         <Button onClick={() => openModal()}>+ Add Task / Deadline</Button>
       </div>
 
+<<<<<<< HEAD
       {dataError && (
         <div className="alert alert-warning row-between" role="alert">
           <span>{dataError}</span>
@@ -121,6 +145,8 @@ export default function TodoListPage() {
 
       {dataLoading && <LoadingSpinner label="Loading tasks from MySQL..." />}
 
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
       <div className="toolbar">
         <SearchBar
           value={search}
@@ -164,10 +190,14 @@ export default function TodoListPage() {
                 <input
                   type="checkbox"
                   checked={todo.completed}
+<<<<<<< HEAD
                   onChange={async () => {
                     const res = await toggleTodo(todo.id);
                     if (res && !res.ok) showToast(res.error || 'Could not update status.', 'error');
                   }}
+=======
+                  onChange={() => toggleTodo(todo.id)}
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
                   style={{ marginTop: '0.25rem' }}
                 />
                 <div>
@@ -201,12 +231,17 @@ export default function TodoListPage() {
                 <Button
                   size="sm"
                   variant="ghost"
+<<<<<<< HEAD
                   onClick={async () => {
                     const res = await deleteTodo(todo.id);
                     if (res && !res.ok) {
                       showToast(res.error || 'Could not delete task.', 'error');
                       return;
                     }
+=======
+                  onClick={() => {
+                    deleteTodo(todo.id);
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
                     showToast('Task deleted.', 'info');
                   }}
                 >

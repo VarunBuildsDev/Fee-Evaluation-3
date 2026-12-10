@@ -6,8 +6,11 @@ export function getWeatherApiKey() {
   }
   return key.trim();
 }
+<<<<<<< HEAD
 
 export function getApiBaseUrl() {
   const url = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
   return url.trim().replace(/\/+$/, '');
 }
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f

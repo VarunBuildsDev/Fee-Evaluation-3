@@ -28,7 +28,10 @@ export default function RegisterPage() {
   });
   const [errors, setErrors] = useState({});
   const [authError, setAuthError] = useState('');
+<<<<<<< HEAD
   const [submitting, setSubmitting] = useState(false);
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 
   const { register } = useAuth();
   const { showToast } = useToast();
@@ -44,7 +47,11 @@ export default function RegisterPage() {
     setAuthError('');
   };
 
+<<<<<<< HEAD
   const handleSubmit = async (e) => {
+=======
+  const handleSubmit = (e) => {
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     e.preventDefault();
     const validationErrors = validateRegisterForm(form);
     if (Object.keys(validationErrors).length > 0) {
@@ -52,10 +59,14 @@ export default function RegisterPage() {
       return;
     }
 
+<<<<<<< HEAD
     setSubmitting(true);
     const result = await register(form);
     setSubmitting(false);
 
+=======
+    const result = register(form);
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     if (!result.ok) {
       setAuthError(result.error);
       return;
@@ -175,8 +186,13 @@ export default function RegisterPage() {
               Keep me signed in on this browser
             </label>
 
+<<<<<<< HEAD
             <Button type="submit" fullWidth size="lg" disabled={submitting}>
               {submitting ? 'Creating Account...' : 'Register & Open Dashboard'}
+=======
+            <Button type="submit" fullWidth size="lg">
+              Register & Open Dashboard
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
             </Button>
           </form>
 

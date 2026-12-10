@@ -30,6 +30,7 @@ const POMODORO_MODES = {
 export default function StudyHubPage() {
   const [activeTab, setActiveTab] = useState('notes');
   const { showToast } = useToast();
+<<<<<<< HEAD
   const {
     studySessions: studyPlan,
     addStudySession,
@@ -40,6 +41,9 @@ export default function StudyHubPage() {
     dataError,
     retrySync,
   } = useStudentData();
+=======
+  const { studySessions: studyPlan, setStudySessions: setStudyPlan } = useStudentData();
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 
   // Notes & PYQs state
   const [searchQuery, setSearchQuery] = useState('');
@@ -156,12 +160,17 @@ export default function StudyHubPage() {
     showToast(`Downloaded summary for ${resource.subject}`, 'success');
   };
 
+<<<<<<< HEAD
   const handleAddStudyPlan = async (e) => {
+=======
+  const handleAddStudyPlan = (e) => {
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     e.preventDefault();
     if (!planForm.subject.trim() || !planForm.topic.trim()) {
       showToast('Please enter subject and topic.', 'error');
       return;
     }
+<<<<<<< HEAD
     const res = await addStudySession({ ...planForm, done: false });
     if (res && !res.ok) {
       showToast(res.error || 'Could not save study session.', 'error');
@@ -172,6 +181,11 @@ export default function StudyHubPage() {
       res?.mode === 'mysql' ? 'Study session saved to MySQL!' : 'Study session added to planner!',
       'success'
     );
+=======
+    setStudyPlan((prev) => [{ ...planForm, id: `sp-${Date.now()}`, done: false }, ...prev]);
+    setPlanForm({ day: 'Thursday', subject: '', topic: '', duration: '1 hr' });
+    showToast('Study session added to planner!', 'success');
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   };
 
   return (
@@ -375,6 +389,7 @@ export default function StudyHubPage() {
           </form>
 
           <div className="card">
+<<<<<<< HEAD
             <div className="row-between" style={{ marginBottom: '1rem' }}>
               <h2 style={{ fontSize: '1.15rem' }}>Weekly Study Schedule</h2>
               <span className={`badge ${dbStatus === 'mysql' ? 'badge-success' : 'badge-neutral'}`}>
@@ -390,6 +405,10 @@ export default function StudyHubPage() {
             {dataLoading ? (
               <LoadingSpinner label="Loading study schedule from MySQL..." />
             ) : studyPlan.length === 0 ? (
+=======
+            <h2 style={{ fontSize: '1.15rem', marginBottom: '1rem' }}>Weekly Study Schedule</h2>
+            {studyPlan.length === 0 ? (
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
               <div className="empty-state">No study blocks yet. Add one on the left!</div>
             ) : (
               <div className="stack-sm">
@@ -399,10 +418,18 @@ export default function StudyHubPage() {
                       <input
                         type="checkbox"
                         checked={block.done}
+<<<<<<< HEAD
                         onChange={async () => {
                           const res = await toggleStudySession(block.id);
                           if (res && !res.ok) showToast(res.error || 'Could not update session.', 'error');
                         }}
+=======
+                        onChange={() =>
+                          setStudyPlan((prev) =>
+                            prev.map((p) => (p.id === block.id ? { ...p, done: !p.done } : p))
+                          )
+                        }
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
                       />
                       <div>
                         <div className="todo-title" style={{ fontWeight: 600 }}>
@@ -416,10 +443,14 @@ export default function StudyHubPage() {
                     <Button
                       size="sm"
                       variant="ghost"
+<<<<<<< HEAD
                       onClick={async () => {
                         const res = await deleteStudySession(block.id);
                         if (res && !res.ok) showToast(res.error || 'Could not delete session.', 'error');
                       }}
+=======
+                      onClick={() => setStudyPlan((prev) => prev.filter((p) => p.id !== block.id))}
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
                     >
                       Delete
                     </Button>

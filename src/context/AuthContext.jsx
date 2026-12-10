@@ -1,6 +1,9 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+<<<<<<< HEAD
 import { authApi } from '../services/apiService';
 import { getApiBaseUrl } from '../utils/env';
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 
 const AuthContext = createContext(null);
 
@@ -33,6 +36,7 @@ function readStoredUsers() {
   }
 }
 
+<<<<<<< HEAD
 function normalizeSessionPayload(parsed) {
   if (!parsed || typeof parsed !== 'object') return { user: null, token: null };
   if (parsed.user && typeof parsed.user === 'object') {
@@ -53,6 +57,17 @@ function readStoredSession() {
     return { user: null, token: null };
   } catch {
     return { user: null, token: null };
+=======
+function readStoredSession() {
+  try {
+    const localSession = window.localStorage.getItem(SESSION_KEY);
+    if (localSession) return JSON.parse(localSession);
+    const tempSession = window.sessionStorage.getItem(SESSION_KEY);
+    if (tempSession) return JSON.parse(tempSession);
+    return null;
+  } catch {
+    return null;
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   }
 }
 
@@ -62,14 +77,19 @@ function sanitizeUser(user) {
 }
 
 export function AuthProvider({ children }) {
+<<<<<<< HEAD
   const [session, setSession] = useState(() => readStoredSession());
   const user = session.user;
   const token = session.token;
+=======
+  const [user, setUser] = useState(() => readStoredSession());
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 
   useEffect(() => {
     readStoredUsers();
   }, []);
 
+<<<<<<< HEAD
   const persistSession = useCallback((safeUser, authToken = null, rememberMe = true) => {
     const payload = { user: safeUser, token: authToken };
     setSession(payload);
@@ -79,6 +99,16 @@ export function AuthProvider({ children }) {
         window.sessionStorage.removeItem(SESSION_KEY);
       } else {
         window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+=======
+  const persistSession = useCallback((safeUser, rememberMe = true) => {
+    setUser(safeUser);
+    try {
+      if (rememberMe) {
+        window.localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser));
+        window.sessionStorage.removeItem(SESSION_KEY);
+      } else {
+        window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(safeUser));
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
         window.localStorage.removeItem(SESSION_KEY);
       }
     } catch {
@@ -86,6 +116,7 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+<<<<<<< HEAD
   // Verify existing JWT token against Express + MySQL on reload
   useEffect(() => {
     if (!token || !getApiBaseUrl()) return;
@@ -110,6 +141,9 @@ export function AuthProvider({ children }) {
   }, [token]);
 
   const localLoginFallback = useCallback(
+=======
+  const login = useCallback(
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     ({ email, password, rememberMe = true }) => {
       const users = readStoredUsers();
       const cleanEmail = String(email || '').trim().toLowerCase();
@@ -125,12 +159,18 @@ export function AuthProvider({ children }) {
       }
 
       const safeUser = sanitizeUser(matched);
+<<<<<<< HEAD
       persistSession(safeUser, null, rememberMe);
       return { ok: true, user: safeUser, mode: 'local' };
+=======
+      persistSession(safeUser, rememberMe);
+      return { ok: true, user: safeUser };
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     },
     [persistSession]
   );
 
+<<<<<<< HEAD
   const login = useCallback(
     async ({ email, password, rememberMe = true }) => {
       if (!getApiBaseUrl()) {
@@ -156,6 +196,9 @@ export function AuthProvider({ children }) {
   );
 
   const localRegisterFallback = useCallback(
+=======
+  const register = useCallback(
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     ({ name, email, branch, semester, rollNo, password, rememberMe = true }) => {
       const users = readStoredUsers();
       const cleanEmail = String(email || '').trim().toLowerCase();
@@ -183,12 +226,18 @@ export function AuthProvider({ children }) {
       }
 
       const safeUser = sanitizeUser(newUser);
+<<<<<<< HEAD
       persistSession(safeUser, null, rememberMe);
       return { ok: true, user: safeUser, mode: 'local' };
+=======
+      persistSession(safeUser, rememberMe);
+      return { ok: true, user: safeUser };
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     },
     [persistSession]
   );
 
+<<<<<<< HEAD
   const register = useCallback(
     async ({ name, email, branch, semester, rollNo, password, rememberMe = true }) => {
       if (!getApiBaseUrl()) {
@@ -232,20 +281,44 @@ export function AuthProvider({ children }) {
       try {
         const users = readStoredUsers().map((u) =>
           u.id === cur.id || u.email.toLowerCase() === cur.email.toLowerCase()
+=======
+  const updateProfile = useCallback((updates) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const updatedUser = {
+        ...prev,
+        name: updates.name !== undefined ? updates.name.trim() : prev.name,
+        branch: updates.branch !== undefined ? updates.branch.trim() : prev.branch,
+        semester: updates.semester !== undefined ? Number(updates.semester) : prev.semester,
+        rollNo: updates.rollNo !== undefined ? updates.rollNo.trim() : prev.rollNo,
+        goal: updates.goal !== undefined ? updates.goal.trim() : prev.goal,
+      };
+
+      try {
+        const users = readStoredUsers().map((u) =>
+          u.id === prev.id || u.email.toLowerCase() === prev.email.toLowerCase()
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
             ? { ...u, ...updatedUser }
             : u
         );
         window.localStorage.setItem(USERS_KEY, JSON.stringify(users));
 
         if (window.localStorage.getItem(SESSION_KEY)) {
+<<<<<<< HEAD
           window.localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
         } else if (window.sessionStorage.getItem(SESSION_KEY)) {
           window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+=======
+          window.localStorage.setItem(SESSION_KEY, JSON.stringify(updatedUser));
+        } else if (window.sessionStorage.getItem(SESSION_KEY)) {
+          window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(updatedUser));
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
         }
       } catch {
         // Ignore storage error
       }
 
+<<<<<<< HEAD
       return payload;
     });
     return { ok: true, user: savedUser, mode: 'local' };
@@ -275,6 +348,14 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
     setSession({ user: null, token: null });
+=======
+      return updatedUser;
+    });
+  }, []);
+
+  const logout = useCallback(() => {
+    setUser(null);
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     try {
       window.localStorage.removeItem(SESSION_KEY);
       window.sessionStorage.removeItem(SESSION_KEY);
@@ -287,8 +368,11 @@ export function AuthProvider({ children }) {
     <AuthContext.Provider
       value={{
         user,
+<<<<<<< HEAD
         token,
         authMode: token ? 'mysql' : 'local',
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
         isAuthenticated: Boolean(user),
         login,
         register,
@@ -301,10 +385,13 @@ export function AuthProvider({ children }) {
   );
 }
 
+<<<<<<< HEAD
 export function useOptionalAuth() {
   return useContext(AuthContext);
 }
 
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used inside AuthProvider');

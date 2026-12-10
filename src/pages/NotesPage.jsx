@@ -6,6 +6,7 @@ import SearchBar from '../components/SearchBar';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
 import InputField from '../components/InputField';
+<<<<<<< HEAD
 import LoadingSpinner from '../components/LoadingSpinner';
 
 export default function NotesPage() {
@@ -20,6 +21,11 @@ export default function NotesPage() {
     dataError,
     retrySync,
   } = useStudentData();
+=======
+
+export default function NotesPage() {
+  const { notes, addNote, updateNote, deleteNote, togglePinNote } = useStudentData();
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
   const { showToast } = useToast();
 
   const [search, setSearch] = useState('');
@@ -65,7 +71,11 @@ export default function NotesPage() {
     setModalOpen(true);
   };
 
+<<<<<<< HEAD
   const handleSave = async (e) => {
+=======
+  const handleSave = (e) => {
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     e.preventDefault();
     if (!form.title.trim() || !form.content.trim()) {
       showToast('Note title and content are required.', 'error');
@@ -73,12 +83,17 @@ export default function NotesPage() {
     }
 
     if (editingId) {
+<<<<<<< HEAD
       const res = await updateNote(editingId, {
+=======
+      updateNote(editingId, {
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
         title: form.title.trim(),
         subject: form.subject.trim() || 'General',
         content: form.content.trim(),
         pinned: form.pinned,
       });
+<<<<<<< HEAD
       if (res && !res.ok) {
         showToast(res.error || 'Could not update note.', 'error');
         return;
@@ -86,16 +101,25 @@ export default function NotesPage() {
       showToast('Note updated!', 'success');
     } else {
       const res = await addNote({
+=======
+      showToast('Note updated!', 'success');
+    } else {
+      addNote({
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
         title: form.title.trim(),
         subject: form.subject.trim() || 'General',
         content: form.content.trim(),
         pinned: form.pinned,
       });
+<<<<<<< HEAD
       if (res && !res.ok) {
         showToast(res.error || 'Could not save note.', 'error');
         return;
       }
       showToast(res?.mode === 'mysql' ? 'Note saved to MySQL!' : 'Note saved to localStorage!', 'success');
+=======
+      showToast('Note saved to localStorage!', 'success');
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
     }
     setModalOpen(false);
   };
@@ -104,6 +128,7 @@ export default function NotesPage() {
     <div className="stack-md">
       <div className="page-header">
         <div>
+<<<<<<< HEAD
           <div className="row-wrap">
             <h1 className="page-title">Personal Study Notes</h1>
             <span className={`badge ${dbStatus === 'mysql' ? 'badge-success' : 'badge-neutral'}`}>
@@ -112,11 +137,17 @@ export default function NotesPage() {
           </div>
           <p className="page-subtitle">
             Create, pin, search, and edit your lecture notes in MySQL (with browser <code>localStorage</code> fallback).
+=======
+          <h1 className="page-title">Personal Study Notes</h1>
+          <p className="page-subtitle">
+            Create, pin, search, edit, and organize your quick lecture notes in <code>localStorage</code>.
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
           </p>
         </div>
         <Button onClick={() => openModal()}>+ Create Note</Button>
       </div>
 
+<<<<<<< HEAD
       {dataError && (
         <div className="alert alert-warning row-between" role="alert">
           <span>{dataError}</span>
@@ -128,6 +159,8 @@ export default function NotesPage() {
 
       {dataLoading && <LoadingSpinner label="Loading notes from MySQL..." />}
 
+=======
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
       <div className="toolbar">
         <SearchBar
           value={search}
@@ -175,12 +208,17 @@ export default function NotesPage() {
                   <Button
                     size="sm"
                     variant="ghost"
+<<<<<<< HEAD
                     onClick={async () => {
                       const res = await deleteNote(note.id);
                       if (res && !res.ok) {
                         showToast(res.error || 'Could not delete note.', 'error');
                         return;
                       }
+=======
+                    onClick={() => {
+                      deleteNote(note.id);
+>>>>>>> 8430e0282958c7e704562f0da868b885b242dd2f
                       showToast('Note deleted.', 'info');
                     }}
                   >
